@@ -1,0 +1,18 @@
+# Environment / secrets
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime data (uploaded files, never commit user content)
+uploads/
+backend/uploads/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

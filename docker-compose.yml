@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Point these at wherever your chat + embedding llama-server instances
+      # (or a hosted OpenAI-compatible API) actually live. If they're on
+      # your host machine while this runs in Docker, use host.docker.internal
+      # instead of 127.0.0.1.
+      - CHAT_URL=${CHAT_URL:-http://host.docker.internal:8080}
+      - EMBED_URL=${EMBED_URL:-http://host.docker.internal:8081}
+      - APP_PASSWORD=${APP_PASSWORD:-}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  uploads:
